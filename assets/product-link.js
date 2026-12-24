@@ -12,7 +12,7 @@
         function go() {
             if (went) { return; }
             went = true;
-            window.location.href = '/larose-preview/product/' + card.id + '.html?v=1798152744';
+            window.location.href = '/larose-preview/product/' + card.id + '.html?v=1798152900';
         }
         function isControl(el) {
             return !!(el && el.closest && el.closest('a,button,select,input,label,option,.pgal-dot,.hsz-b,.ksw,.dthumb,.pgal-nav'));
