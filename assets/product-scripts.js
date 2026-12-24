@@ -555,7 +555,8 @@ try {
 
         /* بس الصورة الحالية واللي جنبها اللي ليهم src */
         function ensure(n) {
-            var a = n, b = n;  /* preview: current colour only, neighbours load on swipe */
+            var _pdp = !!(card && card.closest && card.closest('.pdp'));  /* preview: product page untouched */
+            var a = _pdp ? Math.max(0, n - 1) : n, b = _pdp ? Math.min(slides.length - 1, n + 1) : n;
             for (var k = a; k <= b; k++) {
                 var im = slides[k].querySelector('img');
                 if (!im) { continue; }
