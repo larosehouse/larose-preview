@@ -555,8 +555,8 @@ try {
 
         /* بس الصورة الحالية واللي جنبها اللي ليهم src */
         function ensure(n) {
-            var _pdp = !!(card && card.closest && card.closest('.pdp'));  /* preview: product page untouched */
-            var a = _pdp ? Math.max(0, n - 1) : n, b = _pdp ? Math.min(slides.length - 1, n + 1) : n;
+            var _store = location.pathname.indexOf('/larose-preview/product/') === -1;  /* product page untouched */
+            var a = _store ? n : Math.max(0, n - 1), b = _store ? n : Math.min(slides.length - 1, n + 1);
             for (var k = a; k <= b; k++) {
                 var im = slides[k].querySelector('img');
                 if (!im) { continue; }
