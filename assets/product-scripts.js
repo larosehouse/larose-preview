@@ -712,7 +712,7 @@ try {
   function THUMB(u) {
     var p = String(u).replace(/^https?:\/\/[^\/]+/, '');
     p = p.replace(/^\/assets\/(img|md)\//, '').replace(/\//g, '__').replace(/\.(jpe?g|png|webp)$/i, '.jpg');
-    return '/assets/thumbs/' + p;
+    return '/larose-preview/assets/thumbs/' + p;
   }
   [].slice.call(document.querySelectorAll('.pdp .pcard')).forEach(function (card) {
     var gal = card.querySelector('[data-gallery]');
