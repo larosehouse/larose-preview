@@ -1913,10 +1913,13 @@
 <meta name="robots" content="noindex,nofollow">
 
 <style id="reveal-anim">
-@media (prefers-reduced-motion: no-preference) {
-  .pcard.reveal { opacity: 0; transform: translateY(18px); }
-  .pcard.reveal.in { opacity: 1; transform: none;
-    transition: opacity .55s cubic-bezier(.22,.61,.36,1), transform .55s cubic-bezier(.22,.61,.36,1); }
+html.anim .pcard.reveal { opacity: .25; transform: translateY(12px); }
+html.anim .pcard.reveal.in {
+  opacity: 1; transform: none;
+  transition: opacity .4s ease-out, transform .4s cubic-bezier(.22,.61,.36,1);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.anim .pcard.reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
 </style>
 </head>
@@ -4123,29 +4126,50 @@
 
 <script id="reveal-js">
 (function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
   var cards = [].slice.call(document.querySelectorAll('.pcard[id]'));
   if (!cards.length) { return; }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) { return; }
 
+  root.classList.add('anim');
   cards.forEach(function (c) { c.classList.add('reveal'); });
 
-  function reveal(el, delay) {
-    el.style.transitionDelay = delay + 'ms';
+  function show(el, delay) {
+    el.style.transitionDelay = (delay || 0) + 'ms';
     el.classList.add('in');
   }
 
   var io = new IntersectionObserver(function (entries) {
-    var shown = 0;
+    var i = 0;
     entries.forEach(function (e) {
       if (!e.isIntersecting) { return; }
-      reveal(e.target, Math.min(shown, 9) * 70);
-      shown += 1;
+      show(e.target, Math.min(i, 5) * 60);
+      i += 1;
       io.unobserve(e.target);
     });
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+  }, { rootMargin: '0px 0px -4% 0px', threshold: 0.05 });
 
   cards.forEach(function (c) { io.observe(c); });
+
+  function sweep() {
+    var vh = window.innerHeight;
+    cards.forEach(function (c) {
+      if (c.classList.contains('in')) { return; }
+      var r = c.getBoundingClientRect();
+      if (r.bottom <= 0 || (r.top < vh && r.bottom > 0)) { show(c, 0); }
+    });
+  }
+
+  window.addEventListener('load', sweep);
+  window.addEventListener('pageshow', sweep);
+  var t;
+  window.addEventListener('scroll', function () {
+    clearTimeout(t);
+    t = setTimeout(sweep, 350);
+  }, { passive: true });
+  setTimeout(sweep, 1500);
+  setTimeout(sweep, 3500);
 })();
 </script>
 </body>
