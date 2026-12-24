@@ -555,7 +555,7 @@ try {
 
         /* بس الصورة الحالية واللي جنبها اللي ليهم src */
         function ensure(n) {
-            var a = Math.max(0, n - 1), b = Math.min(slides.length - 1, n + 1);
+            var a = n, b = n;  /* preview: current colour only, neighbours load on swipe */
             for (var k = a; k <= b; k++) {
                 var im = slides[k].querySelector('img');
                 if (!im) { continue; }
