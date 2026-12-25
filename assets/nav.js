@@ -102,3 +102,47 @@
         })(im);
     }
 })();
+
+/* THEME — دارك مود بيتبع سيستم الموبايل، وزرار في الهيدر يغيّره */
+(function () {
+    var root = document.documentElement;
+    var KEY = 'larose-theme';
+    var en = (root.getAttribute('lang') || 'ar').toLowerCase().indexOf('en') === 0;
+    function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function save(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) {} }
+    function mode() { return root.getAttribute('data-theme') || 'system'; }
+    function apply(m) {
+        if (!m || m === 'system') { root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme', m); }
+    }
+    apply(stored());
+
+    var ICON = {
+        system: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',
+        dark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.6 8.6 0 0 1 9.4 4 8.6 8.6 0 1 0 20 14.6z" fill="currentColor"/></svg>',
+        light: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></g></svg>'
+    };
+    var NAME = { system: en ? 'System theme' : 'وضع السيستم', dark: en ? 'Dark' : 'غامق', light: en ? 'Light' : 'فاتح' };
+
+    var host = document.querySelector('.top-in');
+    if (!host) { return; }
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'hbtn hbtn--theme';
+    function paint() {
+        var m = mode();
+        btn.innerHTML = ICON[m];
+        btn.setAttribute('aria-label', NAME[m]);
+        btn.title = NAME[m];
+        btn.setAttribute('aria-pressed', m === 'dark' ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function () {
+        var m = mode();
+        var next = m === 'system' ? 'dark' : (m === 'dark' ? 'light' : 'system');
+        apply(next);
+        save(next === 'system' ? null : next);
+        paint();
+    });
+    paint();
+    var menuBtn = document.querySelector('.hbtn--menu');
+    if (menuBtn && menuBtn.parentNode) { menuBtn.parentNode.insertBefore(btn, menuBtn); } else { host.appendChild(btn); }
+})();
