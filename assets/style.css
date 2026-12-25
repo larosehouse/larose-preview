@@ -2052,3 +2052,31 @@ html { scroll-padding-top: 62px; }
 .doc .doc-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 0; }
 .doc .doc-actions .btn { font-size: 14px; }
 .doc .doc-note { font-size: 12.5px; color: #6b6159; margin-top: 18px; }
+
+/* ── Dark mode — بيتبع سيستم الموبايل، وزرار في الهيدر يغيّره ─────────── */
+html[data-theme="dark"] body {--cream:#16120F;--cream-2:#1E1813;--cream-3:#2A231C;--ink:#F2E9DB;--muted:#B3A392;--line:rgba(242,233,219,.15);--gold:#D9BC85;--gold-d:#E7CFA0;--dark:#0F0C0A;color-scheme:dark;background:#16120F;color:#F2E9DB}
+html[data-theme="dark"] .pgal, html[data-theme="dark"] .pgal-slide img, html[data-theme="dark"] .shot, html[data-theme="dark"] .pcard-media, html[data-theme="dark"] .pcard--koverta .shot, html[data-theme="dark"] .pcard--hafzat .shot, html[data-theme="dark"] .pcard--white .pgal-slide img, html[data-theme="dark"] .why-imgs figure, html[data-theme="dark"] .dthumb img {background:#1E1813!important}
+html[data-theme="dark"] .cat-index a, html[data-theme="dark"] .qlink, html[data-theme="dark"] .hbtn, html[data-theme="dark"] .sr-a, html[data-theme="dark"] .pgal-count, html[data-theme="dark"] .cart-tab, html[data-theme="dark"] .pcard-body, html[data-theme="dark"] .doc-card, html[data-theme="dark"] .menu-list a, html[data-theme="dark"] .nav a[aria-current], html[data-theme="dark"] .field input, html[data-theme="dark"] .field select, html[data-theme="dark"] .field textarea {background:#241E18!important;color:var(--ink)}
+html[data-theme="dark"] .hbtn[aria-expanded="true"], html[data-theme="dark"] .hbtn:active, html[data-theme="dark"] .sr-a:active, html[data-theme="dark"] .menu-list a:active {background:#2E2620!important}
+html[data-theme="dark"] .doc p, html[data-theme="dark"] .doc li, html[data-theme="dark"] .doc .doc-sub, html[data-theme="dark"] .cf-group {color:#B3A392}
+html[data-theme="dark"] .top {border-bottom-color:rgba(242,233,219,.14)}
+html[data-theme="dark"] .hlight, html[data-theme="dark"] .hlight-scroll {background:rgba(10,8,6,.96)!important}
+html[data-theme="dark"] .hlight-x, html[data-theme="dark"] .hlight-z button {background:#2E2620!important;color:#F2E9DB!important}
+html[data-theme="dark"] input, html[data-theme="dark"] textarea, html[data-theme="dark"] select {background:#241E18;color:#F2E9DB;border-color:rgba(242,233,219,.18)}
+html[data-theme="dark"] img.skel {--skel-base:#2A231C;--skel-hi:rgba(255,255,255,.11)}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) body {--cream:#16120F;--cream-2:#1E1813;--cream-3:#2A231C;--ink:#F2E9DB;--muted:#B3A392;--line:rgba(242,233,219,.15);--gold:#D9BC85;--gold-d:#E7CFA0;--dark:#0F0C0A;color-scheme:dark;background:#16120F;color:#F2E9DB}
+  html:not([data-theme="light"]) .pgal, html:not([data-theme="light"]) .pgal-slide img, html:not([data-theme="light"]) .shot, html:not([data-theme="light"]) .pcard-media, html:not([data-theme="light"]) .pcard--koverta .shot, html:not([data-theme="light"]) .pcard--hafzat .shot, html:not([data-theme="light"]) .pcard--white .pgal-slide img, html:not([data-theme="light"]) .why-imgs figure, html:not([data-theme="light"]) .dthumb img {background:#1E1813!important}
+  html:not([data-theme="light"]) .cat-index a, html:not([data-theme="light"]) .qlink, html:not([data-theme="light"]) .hbtn, html:not([data-theme="light"]) .sr-a, html:not([data-theme="light"]) .pgal-count, html:not([data-theme="light"]) .cart-tab, html:not([data-theme="light"]) .pcard-body, html:not([data-theme="light"]) .doc-card, html:not([data-theme="light"]) .menu-list a, html:not([data-theme="light"]) .nav a[aria-current], html:not([data-theme="light"]) .field input, html:not([data-theme="light"]) .field select, html:not([data-theme="light"]) .field textarea {background:#241E18!important;color:var(--ink)}
+  html:not([data-theme="light"]) .hbtn[aria-expanded="true"], html:not([data-theme="light"]) .hbtn:active, html:not([data-theme="light"]) .sr-a:active, html:not([data-theme="light"]) .menu-list a:active {background:#2E2620!important}
+  html:not([data-theme="light"]) .doc p, html:not([data-theme="light"]) .doc li, html:not([data-theme="light"]) .doc .doc-sub, html:not([data-theme="light"]) .cf-group {color:#B3A392}
+  html:not([data-theme="light"]) .top {border-bottom-color:rgba(242,233,219,.14)}
+  html:not([data-theme="light"]) .hlight, html:not([data-theme="light"]) .hlight-scroll {background:rgba(10,8,6,.96)!important}
+  html:not([data-theme="light"]) .hlight-x, html:not([data-theme="light"]) .hlight-z button {background:#2E2620!important;color:#F2E9DB!important}
+  html:not([data-theme="light"]) input, html:not([data-theme="light"]) textarea, html:not([data-theme="light"]) select {background:#241E18;color:#F2E9DB;border-color:rgba(242,233,219,.18)}
+  html:not([data-theme="light"]) img.skel {--skel-base:#2A231C;--skel-hi:rgba(255,255,255,.11)}
+}
+
+/* ── زرار الوضع (فاتح/غامق/تلقائي) في الهيدر ─────────────────────────── */
+.hbtn--theme { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.hbtn--theme svg { width: 17px; height: 17px; display: block; }
