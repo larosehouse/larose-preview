@@ -69,3 +69,36 @@
         }
     });
 })();
+
+/* SKELETON — هيكل بلمعة مكان الصورة لحد ما تتحمّل (معاينة) */
+(function () {
+    var css = ''
+        + 'body{--skel-base:#e7d9c2;--skel-hi:#fffaf2}'
+        + 'img.skel{background-color:var(--skel-base);'
+        + 'background-image:linear-gradient(100deg,var(--skel-base) 25%,var(--skel-hi) 45%,var(--skel-base) 65%);'
+        + 'background-size:250% 100%;background-repeat:no-repeat;background-position:110% 0;'
+        + 'animation:larose-shimmer 1.5s linear infinite}'
+        + 'img.skel.is-loaded{animation:none;background-image:none;background-color:transparent}'
+        + '@keyframes larose-shimmer{0%{background-position:110% 0}100%{background-position:-110% 0}}'
+        + '@media (prefers-reduced-motion: reduce){img.skel{animation:none}}';
+    var st = document.createElement('style');
+    st.id = 'skel-style';
+    st.appendChild(document.createTextNode(css));
+    (document.head || document.documentElement).appendChild(st);
+
+    var skip = '.brand, .foot, .kthumbs, .dthumb, .ante-extra, .hlight-scroll, .foot-copy';
+    var imgs = document.images;
+    for (var i = 0; i < imgs.length; i++) {
+        var im = imgs[i];
+        if (im.closest && im.closest(skip)) { continue; }
+        var w = parseInt(im.getAttribute('width') || '0', 10);
+        if (w && w < 80) { continue; }
+        im.classList.add('skel');
+        if (im.complete && im.naturalWidth > 0) { im.classList.add('is-loaded'); continue; }
+        (function (el) {
+            function done() { el.classList.add('is-loaded'); }
+            el.addEventListener('load', done, { once: true });
+            el.addEventListener('error', done, { once: true });
+        })(im);
+    }
+})();
