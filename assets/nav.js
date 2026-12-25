@@ -73,10 +73,10 @@
 /* SKELETON — هيكل بلمعة مكان الصورة لحد ما تتحمّل (معاينة) */
 (function () {
     var css = ''
-        + 'body{--skel-base:#e7d9c2;--skel-hi:#fffaf2}'
+        + 'body{--skel-base:#e5d5bb;--skel-hi:#fffdf8}'
         + 'img.skel{background-color:var(--skel-base);'
-        + 'background-image:linear-gradient(100deg,var(--skel-base) 25%,var(--skel-hi) 45%,var(--skel-base) 65%);'
-        + 'background-size:250% 100%;background-repeat:no-repeat;background-position:110% 0;'
+        + 'background-image:linear-gradient(100deg,var(--skel-base) 45%,var(--skel-hi) 50%,var(--skel-base) 55%);'
+        + 'background-size:200% 100%;background-repeat:no-repeat;background-position:110% 0;'
         + 'animation:larose-shimmer 1.5s linear infinite}'
         + 'img.skel.is-loaded{animation:none;background-image:none;background-color:transparent}'
         + '@keyframes larose-shimmer{0%{background-position:110% 0}100%{background-position:-110% 0}}'
