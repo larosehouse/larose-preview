@@ -12,7 +12,8 @@
         function go() {
             if (went) { return; }
             went = true;
-            window.location.href = '/larose-preview/product/' + card.id + '.html?v=1798153379';
+            var en = (document.documentElement.getAttribute('lang') || 'ar').toLowerCase().indexOf('en') === 0;
+            window.location.href = (en ? '/larose-preview/en/product/' : '/larose-preview/product/') + card.id + '.html';
         }
         function isControl(el) {
             return !!(el && el.closest && el.closest('a,button,select,input,label,option,.pgal-dot,.hsz-b,.ksw,.dthumb,.pgal-nav'));
