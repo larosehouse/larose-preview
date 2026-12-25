@@ -2080,3 +2080,15 @@ html[data-theme="dark"] img.skel {--skel-base:#2A231C;--skel-hi:rgba(255,255,255
 /* ── زرار الوضع (فاتح/غامق/تلقائي) في الهيدر ─────────────────────────── */
 .hbtn--theme { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
 .hbtn--theme svg { width: 17px; height: 17px; display: block; }
+
+/* dark: تكميل الأسطح الفاتحة */
+html[data-theme="dark"] .feat--strong, html[data-theme="dark"] .pop-card, html[data-theme="dark"] .ship-in, html[data-theme="dark"] .cart-x, html[data-theme="dark"] .srch-x, html[data-theme="dark"] .nav-ink {background:#241E18!important;color:var(--ink)}
+html[data-theme="dark"] .feat {border-color:rgba(242,233,219,.14)}
+html[data-theme="dark"] .mq-img, html[data-theme="dark"] .ci img, html[data-theme="dark"] .ci-q, html[data-theme="dark"] .sr-a img, html[data-theme="dark"] .pcard .dome-media .shot-pair .shot img, html[data-theme="dark"] .pcard--hafzat .dthumb, html[data-theme="dark"] .pop-card img {background:#1E1813!important}
+html[data-theme="dark"] .pgal-count {background:#241E18!important;color:#E7CFA0;border-color:rgba(217,188,133,.45)}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .feat--strong, html:not([data-theme="light"]) .pop-card, html:not([data-theme="light"]) .ship-in, html:not([data-theme="light"]) .cart-x, html:not([data-theme="light"]) .srch-x, html:not([data-theme="light"]) .nav-ink {background:#241E18!important;color:var(--ink)}
+  html:not([data-theme="light"]) .feat {border-color:rgba(242,233,219,.14)}
+  html:not([data-theme="light"]) .mq-img, html:not([data-theme="light"]) .ci img, html:not([data-theme="light"]) .ci-q, html:not([data-theme="light"]) .sr-a img, html:not([data-theme="light"]) .pcard .dome-media .shot-pair .shot img, html:not([data-theme="light"]) .pcard--hafzat .dthumb, html:not([data-theme="light"]) .pop-card img {background:#1E1813!important}
+  html:not([data-theme="light"]) .pgal-count {background:#241E18!important;color:#E7CFA0;border-color:rgba(217,188,133,.45)}
+}
