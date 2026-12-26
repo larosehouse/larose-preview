@@ -114,6 +114,14 @@
     function apply(m) {
         if (!m || m === 'system') { root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme', m); }
     }
+    function applySmooth(m) {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) { apply(m); return; }
+        root.classList.add('theme-anim');
+        apply(m);
+        window.clearTimeout(applySmooth._t);
+        applySmooth._t = window.setTimeout(function () { root.classList.remove('theme-anim'); }, 420);
+    }
     apply(stored());
 
     var ICON = {
@@ -138,7 +146,7 @@
     btn.addEventListener('click', function () {
         var m = mode();
         var next = m === 'system' ? 'dark' : (m === 'dark' ? 'light' : 'system');
-        apply(next);
+        applySmooth(next);
         save(next === 'system' ? null : next);
         paint();
     });
