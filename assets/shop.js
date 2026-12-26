@@ -272,7 +272,7 @@
             void cartBtn.offsetWidth;
             cartBtn.classList.add('bump');
         }
-        showToast(d.img, d.name + (variantOf(d) ? ' · ' + variantOf(d) : ''));
+
     }
 
     /* ---------- عدّاد الكمية جوه زرار «أضف إلى السلة» ---------- */
@@ -316,7 +316,7 @@
                 addItem(c, null, q);
                 btn.classList.add('is-added');
                 btn.setAttribute('data-cart', '1');
-                btn.textContent = S.added + ' · ' + S.cart;
+                btn.textContent = S.added;
                 window.clearTimeout(btn._t);
                 btn._t = window.setTimeout(function () {
                     btn.classList.remove('is-added');
@@ -438,30 +438,6 @@
     var ordListEl = cart.querySelector('.ord-list');
     var ordEmptyEl = cart.querySelector('.ord-empty');
     var footEl = cart.querySelector('.cart-foot');
-
-    /* ---------- توست «تمت الإضافة»: بيلفور فورًا من غير أي انتظار ---------- */
-    var toastEl = el('div', 'fx-toast');
-    toastEl.setAttribute('role', 'status');
-    toastEl.setAttribute('aria-live', 'polite');
-    toastEl.innerHTML = '<img alt="" width="38" height="38">' +
-        '<div class="fx-toast-t"><b>' + S.addedToast + '</b><span></span></div>' +
-        '<button class="fx-toast-go" type="button">' + S.viewCart + '</button>';
-    doc.body.appendChild(toastEl);
-    var toastT = 0;
-    var toastImg = toastEl.querySelector('img');
-    var toastSub = toastEl.querySelector('.fx-toast-t span');
-    toastImg.addEventListener('error', function () { toastImg.style.visibility = 'hidden'; });
-    function showToast(src, label) {
-        if (src) { toastImg.style.visibility = ''; toastImg.src = src; }
-        toastSub.textContent = label || '';
-        toastEl.classList.add('is-on');
-        window.clearTimeout(toastT);
-        toastT = window.setTimeout(function () { toastEl.classList.remove('is-on'); }, 2800);
-    }
-    toastEl.querySelector('.fx-toast-go').addEventListener('click', function () {
-        toastEl.classList.remove('is-on');
-        openCart();
-    });
 
     /* ---------- طلباتي: سجل الطلبات على الجهاز ---------- */
     function loadOrders() {
