@@ -5,9 +5,9 @@
 
 .pdp-crumbs {
     display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
-    font-size: 12.5px; color: #8a7c66; margin: 6px 0 12px;
+    font-size: 12.5px; color: var(--muted); margin: 6px 0 12px;
 }
-.pdp-crumbs a { color: #8a7c66; text-decoration: none; border-bottom: 1px solid rgba(195, 161, 99, .35); }
+.pdp-crumbs a { color: var(--muted); text-decoration: none; border-bottom: 1px solid rgba(195, 161, 99, .35); }
 .pdp-crumbs a:hover { color: var(--muted); }
 
 .pdp {
@@ -85,14 +85,14 @@
 
 /* ── قسم «التفاصيل» في صفحة المنتج ─────────────────────────────────── */
 .pdp-details { margin: 16px 4px 2px; padding-top: 14px; border-top: 1px solid rgba(195, 161, 99, .22); }
-.pdp-h2 { font-family: var(--font-display, inherit); font-size: 17px; margin: 0 0 8px; color: #2a231c; }
+.pdp-h2 { font-family: var(--font-display, inherit); font-size: 17px; margin: 0 0 8px; color: var(--ink); }
 .pdp-lead { margin: 0 0 10px; font-size: 14px; line-height: 1.9; color: var(--ink-2); }
 .pdp-specs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
 .pdp-specs li { font-size: 12.5px; padding: 4px 10px; border: 1px solid rgba(195, 161, 99, .35); border-radius: 999px; background: var(--surface); color: var(--ink-2); }
 .pdp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 4px; }
 .pdp-table caption { text-align: right; font-weight: 700; font-size: 13px; color: var(--muted); padding-bottom: 6px; }
 .pdp-table td { padding: 9px 10px; border-bottom: 1px solid rgba(195, 161, 99, .18); }
-.pdp-table td:last-child { text-align: left; font-weight: 700; color: #8a6d2f; }
+.pdp-table td:last-child { text-align: left; font-weight: 700; color: var(--brand); }
 .pdp-line { font-size: 13.5px; color: var(--ink-2); margin: 0; }
 
 /* الصف اللي تحت الصورة: الصور الصغيرة في سطر لوحدها، والعنوان تحتها بمسافة */
