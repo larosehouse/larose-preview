@@ -40,6 +40,8 @@
             cityWait: 'اختر المحافظة الأول', errGov: 'من فضلك اختر المحافظة', errCity: 'من فضلك اختر المدينة',
             errName: 'من فضلك اكتب الاسم', errPhone: 'من فضلك اكتب رقم الهاتف',
             errPhoneBad: 'رقم الهاتف غير صحيح', errAddress: 'من فضلك اكتب العنوان',
+            errPhoneStart: 'لازم يبدأ بـ 01', errPhoneLen: 'لازم يكون ١١ رقم',
+            errPhoneBoth: 'لازم يبدأ بـ 01 ويكون ١١ رقم',
             shipHead: 'بيانات التوصيل', msgName: 'الاسم', msgPhone: 'الهاتف', msgAddress: 'العنوان', msgNotes: 'ملاحظات',
             orders: 'طلباتي', ordersEmpty: 'لا توجد طلبات سابقة', orderNo: 'طلب',
             consent: 'بإرسال الطلب، أنت موافق إننا نستخدم اسمك ورقمك وعنوانك لتوصيل الطلب.',
@@ -61,6 +63,8 @@
             cityWait: 'Choose a governorate first', errGov: 'Please choose your governorate', errCity: 'Please choose your city',
             errName: 'Please enter your name', errPhone: 'Please enter your phone number',
             errPhoneBad: 'That phone number looks wrong', errAddress: 'Please enter your address',
+            errPhoneStart: 'It has to start with 01', errPhoneLen: 'It has to be 11 digits',
+            errPhoneBoth: 'It has to start with 01 and be 11 digits',
             shipHead: 'Delivery details', msgName: 'Name', msgPhone: 'Phone', msgAddress: 'Address', msgNotes: 'Notes',
             orders: 'My orders', ordersEmpty: 'No past orders yet', orderNo: 'Order',
             consent: 'By sending the order you agree that we use your name, phone and address to deliver it.',
@@ -755,7 +759,15 @@
         var bad = null;
         if (!d.name) { setErr('name', S.errName); bad = bad || fName; }
         if (!d.phone) { setErr('phone', S.errPhone); bad = bad || fPhone; }
-        else if (!/^01[0125]\d{8}$/.test(digits(d.phone))) { setErr('phone', S.errPhoneBad); bad = bad || fPhone; }
+        else {
+            var pd = digits(d.phone);
+            var pStart = !/^01/.test(pd);
+            var pLen = pd.length !== 11;
+            if (pStart && pLen) { setErr('phone', S.errPhoneBoth); bad = bad || fPhone; }
+            else if (pStart) { setErr('phone', S.errPhoneStart); bad = bad || fPhone; }
+            else if (pLen) { setErr('phone', S.errPhoneLen); bad = bad || fPhone; }
+            else if (!/^01[0125]\d{8}$/.test(pd)) { setErr('phone', S.errPhoneBad); bad = bad || fPhone; }
+        }
         if (!gov) { setErr('gov', S.errGov); bad = bad || fGov; }
         if (!city) { setErr('city', S.errCity); bad = bad || fCity; }
         if (!details) { setErr('address', S.errAddress); bad = bad || fAddr; }
