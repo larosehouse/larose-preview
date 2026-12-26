@@ -15,6 +15,20 @@
   <link rel="prefetch" href="products.html">
   <link rel="stylesheet" href="assets/style.css?v=424">
 <style>.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}</style>
+<style>
+/* HOW-ORDER — «إزاي تطلب»: تلات خطوات صغيرة بأيقونات دهبي زي كروت «لماذا لاروز» */
+.how{padding-block:clamp(18px,2.6vw,30px);background:var(--cream)}
+.how-in{display:flex;flex-direction:column;align-items:stretch;gap:clamp(10px,1.6vw,16px)}
+.how-t{margin:0;text-align:start;font-family:var(--font-display);font-size:clamp(16px,1.7vw,19px);font-weight:600;color:var(--gold-d)}
+.how-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,16px);width:100%;max-width:720px}
+.how-list li{display:flex;flex-direction:column;align-items:center;gap:8px;padding:clamp(13px,1.9vw,20px) clamp(6px,1vw,12px);background:var(--surface);border:1px solid rgba(195,161,99,.22);border-radius:16px;text-align:center}
+.how-ico{display:grid;place-items:center;width:clamp(38px,4.4vw,46px);height:clamp(38px,4.4vw,46px);border-radius:50%;background:var(--cream-2);border:1px solid rgba(195,161,99,.35);color:var(--gold-d)}
+.how-ico svg{width:21px;height:21px;display:block}
+.how-x{font-size:clamp(11.5px,1.15vw,14px);line-height:1.55;font-weight:600;color:var(--ink)}
+.how + .sec{padding-top:clamp(26px,3.6vw,48px)}
+html[data-theme="dark"] .how-ico{background:#2A231C}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .how-ico{background:#2A231C}}
+</style>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">
 {
@@ -210,6 +224,28 @@ if(x){x.addEventListener('click',function(){b.hidden=true;try{localStorage.setIt
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.7" y="6.5" width="18.6" height="11" rx="2.2"/><circle cx="12" cy="12" r="2.7"/><path d="M6.2 9.7v4.6M17.8 9.7v4.6"/></svg>دفع عند الاستلام</li>
   </ul>
   <!-- FEAT-END -->
+
+  <!-- HOW-ORDER-START — «إزاي تطلب»: تلات خطوات صغيرة بأيقونات دهبي -->
+  <section class="how" aria-labelledby="how-t">
+    <div class="wrap how-in">
+      <h2 class="how-t" id="how-t">إزاي تطلب</h2>
+      <ol class="how-list">
+        <li>
+          <span class="how-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.6 8.4h12.8l1.1 11.1H4.5z"/><path d="M9 8.4V6.9a3 3 0 0 1 6 0v1.5"/></svg></span>
+          <span class="how-x">اختار المنتج</span>
+        </li>
+        <li>
+          <span class="how-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20.3 11.4a8 8 0 0 1-11.9 7L4 19.6l1.3-4.2a8 8 0 1 1 15-4z"/><path d="M8.9 9.6c.5 2.6 2.6 4.7 5.2 5.2"/></svg></span>
+          <span class="how-x">ابعت الأوردر على واتساب</span>
+        </li>
+        <li>
+          <span class="how-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 8 12 4l8.2 4v8L12 20l-8.2-4z"/><path d="M3.8 8 12 12l8.2-4M12 12v8"/></svg></span>
+          <span class="how-x">استلم وادفع عند الاستلام</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <!-- HOW-ORDER-END -->
 
   <section class="sec" id="sections">
     <div class="wrap">
