@@ -2147,6 +2147,7 @@ html[data-theme="dark"] .hbtn:active { background: rgba(242, 233, 219, 0.14); }
 
 /* PDP-ACC-START — أكورديون الشحن والاسترجاع في صفحة المنتج + سطر الكارت + النافذة */
 .pdp-acc {
+    order: 6;
     margin-top: 12px;
     background: var(--surface);
     border: 1px solid var(--line);
@@ -2170,8 +2171,8 @@ html[data-theme="dark"] .hbtn:active { background: rgba(242, 233, 219, 0.14); }
     content: "";
     width: 8px; height: 8px;
     margin-inline-start: auto;
-    border-inline-end: 1.6px solid var(--gold);
-    border-block-end: 1.6px solid var(--gold);
+    border-right: 1.6px solid var(--gold);
+    border-bottom: 1.6px solid var(--gold);
     transform: rotate(45deg);
     transition: transform 0.2s ease;
 }
