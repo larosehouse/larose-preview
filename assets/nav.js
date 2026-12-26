@@ -195,4 +195,13 @@
     new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
   }
 })();
+/* COOK-CARD-CSS — صورة المنتج تبان كاملة جوّه الكارت، مش مقصوصة */
+(function () {
+ var st = document.createElement('style');
+ st.id = 'cook-card-css';
+ st.textContent =
+  '.pcard--cook .pgal-slide img{object-fit:contain !important;background:transparent !important;padding:9px;box-sizing:border-box;}' +
+  '.pcard--cook .pgal-slide{background:transparent !important;}';
+ (document.head || document.documentElement).appendChild(st);
+})();
 /* COOK-PNG-END */
