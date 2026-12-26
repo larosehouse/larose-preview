@@ -966,6 +966,10 @@ try {
   var anchor = host.querySelector('.pdp-details');
   var ship = block(T.ship, T.shipItems);
   var ret = block(T.ret, T.retItems);
+  if (anchor) {
+    var ord = window.getComputedStyle(anchor).order;
+    if (ord && ord !== '0') { ship.style.order = ord; ret.style.order = ord; }
+  }
   if (anchor && anchor.nextSibling) {
     host.insertBefore(ship, anchor.nextSibling);
     host.insertBefore(ret, ship.nextSibling);
