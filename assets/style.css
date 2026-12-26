@@ -2147,7 +2147,7 @@ html[data-theme="dark"] .hbtn:active { background: rgba(242, 233, 219, 0.14); }
 
 /* PDP-ACC-START — أكورديون الشحن والاسترجاع في صفحة المنتج + سطر الكارت + النافذة */
 .pdp-acc {
-    order: 6;
+    order: 99;
     margin-top: 12px;
     background: var(--surface);
     border: 1px solid var(--line);
@@ -2207,3 +2207,24 @@ html[data-theme="dark"] .pgal-slide img { filter: brightness(0.95); border-radiu
     html:not([data-theme="light"]) .pgal-slide img { filter: brightness(0.95); border-radius: 12px; }
 }
 /* PDP-ACC-END */
+
+/* THEME-ANIM-START — تحويل ناعم بين الفاتح والغامق */
+html.theme-anim,
+html.theme-anim body,
+html.theme-anim body *,
+html.theme-anim body *::before,
+html.theme-anim body *::after {
+    transition:
+        background-color 0.32s ease,
+        color 0.32s ease,
+        border-color 0.32s ease,
+        box-shadow 0.32s ease,
+        fill 0.32s ease,
+        stroke 0.32s ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    html.theme-anim body *,
+    html.theme-anim body *::before,
+    html.theme-anim body *::after { transition: none !important; }
+}
+/* THEME-ANIM-END */
