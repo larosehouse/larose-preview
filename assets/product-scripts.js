@@ -948,21 +948,62 @@ try {
       'للتواصل والاسترجاع: واتساب 0114 430 2173'
     ]
   };
+
   function block(title, items) {
-    var d = document.createElement('details');
-    d.className = 'pdp-acc';
-    var s = document.createElement('summary');
-    s.textContent = title;
-    d.appendChild(s);
+    var box = document.createElement('div');
+    box.className = 'pdp-acc';
+
+    var head = document.createElement('button');
+    head.type = 'button';
+    head.className = 'pdp-acc-head';
+    head.setAttribute('aria-expanded', 'false');
+    var label = document.createElement('span');
+    label.textContent = title;
+    head.appendChild(label);
+    var chev = document.createElement('span');
+    chev.className = 'chev';
+    chev.setAttribute('aria-hidden', 'true');
+    head.appendChild(chev);
+
+    var panel = document.createElement('div');
+    panel.className = 'pdp-acc-panel';
     var ul = document.createElement('ul');
     items.forEach(function (t) {
       var li = document.createElement('li');
       li.textContent = t;
       ul.appendChild(li);
     });
-    d.appendChild(ul);
-    return d;
+    panel.appendChild(ul);
+
+    box.appendChild(head);
+    box.appendChild(panel);
+
+    var animating = false;
+    function open() {
+      box.classList.add('is-open');
+      head.setAttribute('aria-expanded', 'true');
+      panel.style.height = panel.scrollHeight + 'px';
+      window.setTimeout(function () {
+        if (box.classList.contains('is-open')) { panel.style.height = 'auto'; }
+      }, 300);
+    }
+    function close() {
+      box.classList.remove('is-open');
+      head.setAttribute('aria-expanded', 'false');
+      panel.style.height = panel.scrollHeight + 'px';
+      void panel.offsetHeight;
+      panel.style.height = '0px';
+    }
+    head.addEventListener('click', function () {
+      if (animating) { return; }
+      if (box.classList.contains('is-open')) { close(); } else { open(); }
+      animating = true;
+      window.setTimeout(function () { animating = false; }, 320);
+    });
+
+    return box;
   }
+
   var anchor = host.querySelector('.pdp-details');
   var ship = block(T.ship, T.shipItems);
   var ret = block(T.ret, T.retItems);
