@@ -1007,9 +1007,13 @@ try {
   var anchor = host.querySelector('.pdp-details');
   var ship = block(T.ship, T.shipItems);
   var ret = block(T.ret, T.retItems);
-  ship.style.order = '99';
-  ret.style.order = '99';
-  host.appendChild(ship);
-  host.appendChild(ret);
+  var wrap = host.parentElement;
+  if (wrap && wrap.classList && wrap.classList.contains('pdp-wrap')) {
+    wrap.insertBefore(ship, host.nextSibling);
+    wrap.insertBefore(ret, ship.nextSibling);
+  } else {
+    host.appendChild(ship);
+    host.appendChild(ret);
+  }
 })();
 /* PDP-ACC-JS-END */
