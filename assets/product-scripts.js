@@ -908,3 +908,70 @@ try {
     wrapEl.appendChild(msg);
     body.appendChild(wrapEl);
 })();
+
+/* PDP-ACC-JS-START — أكورديون «الشحن والتوصيل» و«سياسة الاسترجاع والاستبدال» */
+(function () {
+  if (document.querySelector('.pdp-acc')) { return; }
+  var host = document.querySelector('.pdp');
+  if (!host) { return; }
+  var en = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0;
+  var T = en ? {
+    ship: 'Shipping & delivery',
+    shipItems: [
+      'We ship after the order is confirmed, within 1-4 days depending on the governorate.',
+      'Cash on delivery.',
+      'You can inspect your order before you pay.',
+      'Shipping cost is confirmed on WhatsApp when the order is confirmed, depending on the governorate.'
+    ],
+    ret: 'Return & exchange policy',
+    retItems: [
+      'You can exchange or return the item within 14 days of receiving it, no reason needed, and we refund you.',
+      'The item must be in its original condition and packaging.',
+      'Custom-sized items made to your order are not returnable.',
+      'If the item is faulty or not as described: exchange or full refund within 30 days, shipping on us.',
+      'Contact for returns: WhatsApp 0114 430 2173'
+    ]
+  } : {
+    ship: 'الشحن والتوصيل',
+    shipItems: [
+      'بنشحن بعد تأكيد الطلب خلال ١-٤ أيام حسب المحافظة.',
+      'الدفع عند الاستلام.',
+      'تقدر تعاين طلبك قبل ما تدفع.',
+      'تكلفة الشحن بتتحدد عند تأكيد الطلب على واتساب، حسب المحافظة.'
+    ],
+    ret: 'سياسة الاسترجاع والاستبدال',
+    retItems: [
+      'تقدر تستبدل أو ترجع المنتج خلال ١٤ يوم من يوم ما تستلمه، من غير ما تذكر سبب، ونرجّعلك فلوسك.',
+      'المنتج لازم يكون بحالته الأصلية وبتغليفه.',
+      'المنتجات المخصصة بمقاسات حسب طلبك مش بترجع.',
+      'لو المنتج فيه عيب أو وصل مش زي الوصف: استبدال أو استرداد كامل خلال ٣٠ يوم، والشحن علينا.',
+      'للتواصل والاسترجاع: واتساب 0114 430 2173'
+    ]
+  };
+  function block(title, items) {
+    var d = document.createElement('details');
+    d.className = 'pdp-acc';
+    var s = document.createElement('summary');
+    s.textContent = title;
+    d.appendChild(s);
+    var ul = document.createElement('ul');
+    items.forEach(function (t) {
+      var li = document.createElement('li');
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+    d.appendChild(ul);
+    return d;
+  }
+  var anchor = host.querySelector('.pdp-details');
+  var ship = block(T.ship, T.shipItems);
+  var ret = block(T.ret, T.retItems);
+  if (anchor && anchor.nextSibling) {
+    host.insertBefore(ship, anchor.nextSibling);
+    host.insertBefore(ret, ship.nextSibling);
+  } else {
+    host.appendChild(ship);
+    host.appendChild(ret);
+  }
+})();
+/* PDP-ACC-JS-END */
