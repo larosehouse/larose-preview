@@ -1917,9 +1917,9 @@ html { scroll-padding-top: 62px; }
     color: var(--ink);
     text-decoration: none;
     padding: 4px 2px;
-    border-bottom: 1px solid transparent;
+    border-bottom: 1px solid rgba(42, 35, 28, 0.25);
 }
-.foot-nav a:hover { border-bottom-color: var(--gold); }
+.foot-nav a:hover { border-bottom-color: var(--gold); color: var(--gold-d, #8a6f2f); }
 /* FOOT-NAV-END */
 
 /* POP-NOTE: محذوف */
