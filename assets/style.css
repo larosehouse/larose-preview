@@ -1117,6 +1117,8 @@ body.no-scroll { overflow: hidden; }
     font-size: 18px; line-height: 1; cursor: pointer;
 }
 .cart-empty { margin: 26px 0; text-align: center; color: var(--muted); font-size: 14px; }
+.cart-empty-btn { display: flex; width: max-content; margin: 0 auto 26px; }
+.cart-empty-btn[hidden] { display: none; }
 .cart-foot { padding: 12px 18px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 .cart-total { margin: 0 0 10px; font-size: 14.5px; }
 .cart-total b { font-family: var(--font-display); font-size: 19px; color: var(--gold-d); }
