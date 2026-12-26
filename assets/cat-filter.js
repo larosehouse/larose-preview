@@ -19,11 +19,26 @@
     try { nav.scrollLeft = 0; } catch (err) {}
 
     function mark(id) {
+        var onEl = null;
         links.forEach(function (a) {
             var on = id ? a.getAttribute('href') === '#' + id : a.hasAttribute('data-all');
             a.classList.toggle('is-on', on);
-            if (on) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
+            if (on) { onEl = a; a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
         });
+        reveal(onEl);
+    }
+
+    /* القسم النشط لو بره الشاشة، الشريط نفسه بيتزحلق عليه بنعومة لحد ما يبان */
+    function reveal(a) {
+        if (!a || !nav.scrollTo) { return; }
+        var r = a.getBoundingClientRect();
+        var nr = nav.getBoundingClientRect();
+        if (!nr.width) { return; }
+        var pad = 12;
+        if (r.left >= nr.left + pad && r.right <= nr.right - pad) { return; }
+        var left = nav.scrollLeft + (r.left - nr.left) - (nr.width - r.width) / 2;
+        try { nav.scrollTo({ left: left, behavior: 'smooth' }); }
+        catch (err) { nav.scrollLeft = left; }
     }
     function apply(id, push) {
         secs.forEach(function (s) { s.hidden = !!id && s.id !== id; });
