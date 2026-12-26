@@ -247,6 +247,20 @@ if(x){x.addEventListener('click',function(){b.hidden=true;try{localStorage.setIt
     </div>
   </section>
   <!-- HOW-ORDER-END -->
+  <script>
+  /* HOW-ORDER-POS — مكان «إزاي تطلب» يتبدّل من اللينك: ?how=bottom يحطه بعد «الأكثر مبيعاً» وقبل الفوتر */
+  (function () {
+    try {
+      if (!/[?&]how=bottom(&|$)/.test(location.search)) return;
+      function move() {
+        var how = document.querySelector('.how'), main = document.querySelector('main');
+        if (how && main) main.appendChild(how);
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', move);
+      else move();
+    } catch (e) {}
+  })();
+  </script>
 
   <section class="sec" id="sections">
     <div class="wrap">
