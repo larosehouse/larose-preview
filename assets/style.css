@@ -2089,3 +2089,36 @@ html[data-theme="dark"] img.skel {--skel-base:#2A231C;--skel-hi:rgba(255,255,255
   html:not([data-theme="light"]) .top {border-bottom-color:rgba(242,233,219,.16)}
   html:not([data-theme="light"]) img.skel {--skel-base:#2A231C;--skel-hi:rgba(255,255,255,.11)}
 }
+
+/* HERO-TEXT-DARK-START — نص الهيرو فوق صورة فاتحة: طبقة تعتيم غامقة في الدارك مود */
+html[data-theme="dark"] .hero-panel {
+    background: linear-gradient(180deg, rgba(22, 18, 15, 0.80) 0%, rgba(22, 18, 15, 0.58) 62%, rgba(22, 18, 15, 0) 100%);
+    border-radius: 16px;
+}
+@media (min-width: 900px) {
+    html[data-theme="dark"] .hero-panel {
+        border-radius: 0;
+        background: linear-gradient(90deg,
+            rgba(22, 18, 15, 0.97) 0%,
+            rgba(22, 18, 15, 0.93) 62%,
+            rgba(22, 18, 15, 0.55) 84%,
+            rgba(22, 18, 15, 0) 100%);
+    }
+}
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .hero-panel {
+        background: linear-gradient(180deg, rgba(22, 18, 15, 0.80) 0%, rgba(22, 18, 15, 0.58) 62%, rgba(22, 18, 15, 0) 100%);
+        border-radius: 16px;
+    }
+}
+@media (prefers-color-scheme: dark) and (min-width: 900px) {
+    html:not([data-theme="light"]) .hero-panel {
+        border-radius: 0;
+        background: linear-gradient(90deg,
+            rgba(22, 18, 15, 0.97) 0%,
+            rgba(22, 18, 15, 0.93) 62%,
+            rgba(22, 18, 15, 0.55) 84%,
+            rgba(22, 18, 15, 0) 100%);
+    }
+}
+/* HERO-TEXT-DARK-END */
