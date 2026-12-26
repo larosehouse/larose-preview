@@ -2210,16 +2210,18 @@ html[data-theme="dark"] .pgal-slide img { filter: brightness(0.95); border-radiu
 /* THEME-ANIM-START — تحويل ناعم بين الفاتح والغامق */
 html.theme-anim,
 html.theme-anim body,
-html.theme-anim body *,
-html.theme-anim body *::before,
-html.theme-anim body *::after {
+html.theme-anim body * {
     transition:
-        background-color 0.32s ease,
-        color 0.32s ease,
-        border-color 0.32s ease,
-        box-shadow 0.32s ease,
-        fill 0.32s ease,
-        stroke 0.32s ease !important;
+        background-color 0.34s ease,
+        color 0.34s ease,
+        border-color 0.34s ease,
+        fill 0.34s ease,
+        stroke 0.34s ease !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.34s;
+    animation-timing-function: ease;
 }
 @media (prefers-reduced-motion: reduce) {
     html.theme-anim body *,
