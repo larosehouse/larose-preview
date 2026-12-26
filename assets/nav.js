@@ -117,10 +117,13 @@
     function applySmooth(m) {
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduce) { apply(m); return; }
+        if (document.startViewTransition) {
+            try { document.startViewTransition(function () { apply(m); }); return; } catch (e) {}
+        }
         root.classList.add('theme-anim');
         apply(m);
         window.clearTimeout(applySmooth._t);
-        applySmooth._t = window.setTimeout(function () { root.classList.remove('theme-anim'); }, 420);
+        applySmooth._t = window.setTimeout(function () { root.classList.remove('theme-anim'); }, 520);
     }
     apply(stored());
 
