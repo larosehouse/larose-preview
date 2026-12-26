@@ -926,7 +926,7 @@ h2 {
     font-weight: 500;
     font-size: 25px;
     line-height: 1;
-    color: #8a6a2f;
+    color: var(--brand);
     letter-spacing: 0.01em;
 }
 @media (max-width: 560px) {
@@ -1170,7 +1170,7 @@ body.no-scroll { overflow: hidden; }
     font: inherit; font-size: 13.5px; cursor: pointer;
     transition: background .15s, color .15s, border-color .15s;
 }
-.cart-tab.is-on { background: var(--gold-d); border-color: var(--gold-d); color: #fff; }
+.cart-tab.is-on { background: var(--gold-d); border-color: var(--gold-d); color: var(--on-gold); }
 .cart-pane[hidden], .ord-pane[hidden] { display: none; }
 .ord-list { list-style: none; margin: 0; padding: 0; }
 .ord { padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -1846,7 +1846,7 @@ html { scroll-padding-top: 62px; }
 }
 .qstep-ok {
     flex: 0 0 auto; min-width: 46px; height: 34px; padding: 0 12px; border: 0; border-radius: 9px;
-    background: var(--gold); color: #fffdf9; font-size: 16px; font-weight: 700;
+    background: var(--gold); color: var(--on-gold); font-size: 16px; font-weight: 700;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
     -webkit-appearance: none; appearance: none;
 }
@@ -1894,7 +1894,7 @@ html { scroll-padding-top: 62px; }
 
 /* FEAT-STRONG-START — شريط الثقة تحت الهيرو أوضح */
 .feat--strong {
-    background: #fbf5ea;
+    background: var(--strip);
     border-block: 1px solid rgba(195, 161, 99, 0.3);
     padding-block: clamp(12px, 1.8vw, 16px);
 }
@@ -2028,7 +2028,7 @@ html { scroll-padding-top: 62px; }
 .foot-contact { margin: 18px 0 6px; text-align: center; }
 .foot-tel-label { margin: 0 0 4px; font-size: 12.5px; opacity: .72; }
 .foot-tel { margin: 0 0 6px; display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
-.foot-tel a { font-family: var(--font-display); font-size: 19px; letter-spacing: .4px; direction: ltr; color: var(--dark, #241d17); text-decoration: none; }
+.foot-tel a { font-family: var(--font-display); font-size: 19px; letter-spacing: .4px; direction: ltr; color: var(--foot-tel); text-decoration: none; }
 .foot-tel a:hover { color: var(--gold-d, #a98a4b); }
 .foot-copy { border: 1px solid rgba(36,29,23,.22); background: transparent; border-radius: 999px; padding: 3px 11px; font: inherit; font-size: 11.5px; color: var(--ink-2); cursor: pointer; }
 .foot-copy:hover { border-color: var(--gold-d, #a98a4b); color: var(--gold-d, #a98a4b); }
@@ -2060,11 +2060,15 @@ body {
     --press: #f3ece2;
     --accent-soft: #f2e9d7;
     --ink-2: #3a322b;
+    --on-gold: #fffdf9;
+    --brand: #8a6a2f;
+    --strip: #fbf5ea;
+    --foot-tel: #241d17;
 }
 
 
 /* ── Dark mode: توكنز السطوح والنصوص ─────────────────────────────────── */
-html[data-theme="dark"] body {--cream:#16120F;--cream-2:#1E1813;--cream-3:#2A231C;--ink:#F2E9DB;--ink-2:#E3D8C6;--muted:#B7A794;--line:rgba(242,233,219,.16);--gold:#D9BC85;--gold-d:#E7CFA0;--surface:#201A15;--surface-2:#1A1511;--press:#2E2620;--accent-soft:#2A231C;color-scheme:dark;background:#16120F;color:#F2E9DB}
+html[data-theme="dark"] body {--cream:#16120F;--cream-2:#1E1813;--cream-3:#2A231C;--ink:#F2E9DB;--ink-2:#E3D8C6;--muted:#B7A794;--line:rgba(242,233,219,.16);--gold:#D9BC85;--gold-d:#E7CFA0;--surface:#201A15;--surface-2:#1A1511;--press:#2E2620;--accent-soft:#2A231C;--strip:#2A231C;--on-gold:#171310;--brand:#E7CFA0;--foot-tel:#F2E9DB;color-scheme:dark;background:#16120F;color:#F2E9DB}
 html[data-theme="dark"] .soc {color:#D9BC85!important;border-color:rgba(217,188,133,.35)!important}
 html[data-theme="dark"] .soc:hover {background:#2E2620!important;color:#E7CFA0!important}
 html[data-theme="dark"] .why-ico {background:#2A231C!important}
@@ -2075,7 +2079,7 @@ html[data-theme="dark"] .top {border-bottom-color:rgba(242,233,219,.16)}
 html[data-theme="dark"] img.skel {--skel-base:#2A231C;--skel-hi:rgba(255,255,255,.11)}
 
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) body {--cream:#16120F;--cream-2:#1E1813;--cream-3:#2A231C;--ink:#F2E9DB;--ink-2:#E3D8C6;--muted:#B7A794;--line:rgba(242,233,219,.16);--gold:#D9BC85;--gold-d:#E7CFA0;--surface:#201A15;--surface-2:#1A1511;--press:#2E2620;--accent-soft:#2A231C;color-scheme:dark;background:#16120F;color:#F2E9DB}
+  html:not([data-theme="light"]) body {--cream:#16120F;--cream-2:#1E1813;--cream-3:#2A231C;--ink:#F2E9DB;--ink-2:#E3D8C6;--muted:#B7A794;--line:rgba(242,233,219,.16);--gold:#D9BC85;--gold-d:#E7CFA0;--surface:#201A15;--surface-2:#1A1511;--press:#2E2620;--accent-soft:#2A231C;--strip:#2A231C;--on-gold:#171310;--brand:#E7CFA0;--foot-tel:#F2E9DB;color-scheme:dark;background:#16120F;color:#F2E9DB}
   html:not([data-theme="light"]) .soc {color:#D9BC85!important;border-color:rgba(217,188,133,.35)!important}
   html:not([data-theme="light"]) .soc:hover {background:#2E2620!important;color:#E7CFA0!important}
   html:not([data-theme="light"]) .why-ico {background:#2A231C!important}
