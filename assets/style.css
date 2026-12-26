@@ -2122,3 +2122,25 @@ html[data-theme="dark"] .hero-panel {
     }
 }
 /* HERO-TEXT-DARK-END */
+
+/* THEME-BTN-START — زرار الوضع (قمر/شمس) وأيقونات الهيدر واضحة في الوضعين */
+.hbtn { color: var(--ink); border-color: rgba(42, 35, 28, 0.18); }
+.hbtn svg { width: 18px; height: 18px; display: block; }
+.hbtn--theme svg { width: 17px; height: 17px; }
+html[data-theme="dark"] .hbtn {
+    color: var(--ink);
+    border-color: rgba(242, 233, 219, 0.26);
+    background: rgba(242, 233, 219, 0.06);
+}
+html[data-theme="dark"] .hbtn:hover { border-color: rgba(217, 188, 133, 0.6); }
+html[data-theme="dark"] .hbtn:active { background: rgba(242, 233, 219, 0.14); }
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .hbtn {
+        color: var(--ink);
+        border-color: rgba(242, 233, 219, 0.26);
+        background: rgba(242, 233, 219, 0.06);
+    }
+    html:not([data-theme="light"]) .hbtn:hover { border-color: rgba(217, 188, 133, 0.6); }
+    html:not([data-theme="light"]) .hbtn:active { background: rgba(242, 233, 219, 0.14); }
+}
+/* THEME-BTN-END */
