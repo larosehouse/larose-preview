@@ -1280,7 +1280,7 @@ body.no-scroll { overflow: hidden; }
     letter-spacing: 0.2em;
     padding-inline-start: 0.2em;
     text-transform: uppercase;
-    color: #8a6a2f;
+    color: var(--brand);
 }
 @media (min-width: 900px) {
     .top-in { padding: 9px var(--pad); gap: 12px; }
