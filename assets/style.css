@@ -2092,3 +2092,21 @@ html[data-theme="dark"] .pgal-count {background:#241E18!important;color:#E7CFA0;
   html:not([data-theme="light"]) .mq-img, html:not([data-theme="light"]) .ci img, html:not([data-theme="light"]) .ci-q, html:not([data-theme="light"]) .sr-a img, html:not([data-theme="light"]) .pcard .dome-media .shot-pair .shot img, html:not([data-theme="light"]) .pcard--hafzat .dthumb, html:not([data-theme="light"]) .pop-card img {background:#1E1813!important}
   html:not([data-theme="light"]) .pgal-count {background:#241E18!important;color:#E7CFA0;border-color:rgba(217,188,133,.45)}
 }
+
+/* dark: تكميل الأسطح الفاتحة (كروت لماذا لاروز، السوشيال، صفحة المنتج) */
+html[data-theme="dark"] .pcard, html[data-theme="dark"] .pdp, html[data-theme="dark"] .pdp-love, html[data-theme="dark"] .pdp-backlink, html[data-theme="dark"] .pdp-share, html[data-theme="dark"] .pdp-sw--thumb, html[data-theme="dark"] .pdp-tag, html[data-theme="dark"] .why-list li, html[data-theme="dark"] .soc, html[data-theme="dark"] .pdp li, html[data-theme="dark"] .doc-copy {background:#201A15!important;border-color:rgba(217,188,133,.25)}
+html[data-theme="dark"] .pgal-slide {background:#1E1813!important}
+html[data-theme="dark"] .soc {color:#D9BC85!important}
+html[data-theme="dark"] .soc:hover {background:#2E2620!important;color:#E7CFA0!important}
+html[data-theme="dark"] .pdp-tag {color:#E7CFA0!important}
+html[data-theme="dark"] .why-ico {background:#2A231C!important}
+html[data-theme="dark"] .pdp-share, html[data-theme="dark"] .doc-copy {color:#F2E9DB!important}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .pcard, html:not([data-theme="light"]) .pdp, html:not([data-theme="light"]) .pdp-love, html:not([data-theme="light"]) .pdp-backlink, html:not([data-theme="light"]) .pdp-share, html:not([data-theme="light"]) .pdp-sw--thumb, html:not([data-theme="light"]) .pdp-tag, html:not([data-theme="light"]) .why-list li, html:not([data-theme="light"]) .soc, html:not([data-theme="light"]) .pdp li, html:not([data-theme="light"]) .doc-copy {background:#201A15!important;border-color:rgba(217,188,133,.25)}
+  html:not([data-theme="light"]) .pgal-slide {background:#1E1813!important}
+  html:not([data-theme="light"]) .soc {color:#D9BC85!important}
+  html:not([data-theme="light"]) .soc:hover {background:#2E2620!important;color:#E7CFA0!important}
+  html:not([data-theme="light"]) .pdp-tag {color:#E7CFA0!important}
+  html:not([data-theme="light"]) .why-ico {background:#2A231C!important}
+  html:not([data-theme="light"]) .pdp-share, html:not([data-theme="light"]) .doc-copy {color:#F2E9DB!important}
+}
