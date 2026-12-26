@@ -678,6 +678,34 @@
     }
     fGov.addEventListener('change', fillCities);
 
+    /* SHIP-PERSIST — بيانات التوصيل بتتحفظ زي السلة، وبترجع لوحدها لو رجع لورا أو قفل الصفحة */
+    var SHIPKEY = 'larose_ship_v1';
+    function saveShip() {
+        try {
+            localStorage.setItem(SHIPKEY, JSON.stringify({
+                name: fName.value, phone: fPhone.value, gov: fGov.value,
+                city: fCity.value, addr: fAddr.value, notes: fNotes.value
+            }));
+        } catch (err) {}
+    }
+    function clearShip() { try { localStorage.removeItem(SHIPKEY); } catch (err) {} }
+    function loadShip() {
+        var d = null;
+        try { d = JSON.parse(localStorage.getItem(SHIPKEY) || 'null'); } catch (err) { d = null; }
+        if (!d || typeof d !== 'object') { return; }
+        if (d.name) { fName.value = d.name; }
+        if (d.phone) { fPhone.value = d.phone; }
+        if (d.gov) { fGov.value = d.gov; fillCities(); }
+        if (d.city) { fCity.value = d.city; }
+        if (d.addr) { fAddr.value = d.addr; }
+        if (d.notes) { fNotes.value = d.notes; }
+    }
+    [fName, fPhone, fAddr, fNotes].forEach(function (f) { f.addEventListener('input', saveShip); });
+    fGov.addEventListener('change', saveShip);
+    fCity.addEventListener('change', saveShip);
+    loadShip();
+    /* SHIP-PERSIST-END */
+
     function setErr(key, msg) {
         var box = ship.querySelector('.ship-err[data-err="' + key + '"]');
         if (!box) { return; }
@@ -727,7 +755,7 @@
         var bad = null;
         if (!d.name) { setErr('name', S.errName); bad = bad || fName; }
         if (!d.phone) { setErr('phone', S.errPhone); bad = bad || fPhone; }
-        else if (digits(d.phone).length < 8) { setErr('phone', S.errPhoneBad); bad = bad || fPhone; }
+        else if (!/^01[0125]\d{8}$/.test(digits(d.phone))) { setErr('phone', S.errPhoneBad); bad = bad || fPhone; }
         if (!gov) { setErr('gov', S.errGov); bad = bad || fGov; }
         if (!city) { setErr('city', S.errCity); bad = bad || fCity; }
         if (!details) { setErr('address', S.errAddress); bad = bad || fAddr; }
@@ -746,6 +774,7 @@
             moved = true;
             /* الطلب اتبعت على واتساب: بيتحفظ في «طلباتي» والسلة بتفضى قبل ما نسيب الصفحة */
             try { saveOrder(); } catch (err) {}
+            clearShip();
             items = [];
             save();
             try { paintCount(); render(); } catch (err) {}
