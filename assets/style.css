@@ -2147,7 +2147,6 @@ html[data-theme="dark"] .hbtn:active { background: rgba(242, 233, 219, 0.14); }
 
 /* PDP-ACC-START — أكورديون الشحن والاسترجاع في صفحة المنتج + سطر الكارت + النافذة */
 .pdp-acc {
-    order: 99;
     margin-top: 12px;
     background: var(--surface);
     border: 1px solid var(--line);
