@@ -1,6 +1,5 @@
-/* SIZE-CALC-START — حاسبة مقاس السجاد
-   العميل بيكتب عرض وطول الأوضة بالمتر، وإحنا بنطلعله أقرب مقاس معتاد بنعمله حسب الطلب.
-   القاعدة: بنسيب من 60 لـ75 سم من كل ناحية، يعني السجادة أصغر من الأوضة بـ1.2 لـ1.5 متر. */
+/* SIZE-CALC-START — حاسبة مقاس حافظة السجادة
+   العميل بيكتب عرض وطول الأوضة بالمتر، وإحنا بنطلعله أكبر مقاس حافظة بيسيب 60-75 سم من كل ناحية. */
 (function () {
     var box = document.querySelector('[data-size-calc]');
     if (!box) { return; }
@@ -10,19 +9,20 @@
     var resEl = box.querySelector('.sc-res');
     var noteEl = box.querySelector('.sc-note');
     var errEl = box.querySelector('.sc-err');
+    var priceEl = box.querySelector('.sc-price');
     var waEl = box.querySelector('.sc-wa');
 
-    /* المقاسات المعتادة اللي بنعملها حسب الطلب (سم) */
+    /* مقاسات حافظات 7D وأسعارها — نفس اللي على صفحة المنتج p-35 */
     var SIZES = [
-        { w: 160, l: 230, names: ['صالون صغير', 'أوضة نوم'] },
-        { w: 200, l: 300, names: ['صالون متوسط', 'سفرة'] },
-        { w: 240, l: 320, names: ['صالون كبير'] }
+        { w: 200, l: 400, label: '٢ × ٤ متر', price: 850 },
+        { w: 200, l: 300, label: '٢ × ٣ متر', price: 620 },
+        { w: 100, l: 400, label: '١ × ٤ متر', price: 390 },
+        { w: 160, l: 220, label: '١٦٠ × ٢٢٠ سم', price: 480 },
+        { w: 100, l: 300, label: '١ × ٣ متر', price: 350 },
+        { w: 100, l: 200, label: '١ × ٢ متر', price: 300 }
     ];
-    /* أصغر سجادة متاحة للشراء على طول */
-    var READY = { w: 120, l: 66, names: ['أصغر مقاس متاح'] };
+    var CLEAR = 1.2;   /* أقل مسافة نسيبها: 60 سم من كل ناحية */
 
-    var CLEAR = 1.2;    /* أقل مسافة نسيبها: 60 سم من كل ناحية */
-    var GAP_MAX = 1.5;  /* أكبر مسافة: 75 سم من كل ناحية */
     var WA_BASE = 'https://wa.me/201144302173?text=';
 
     function num(v) {
@@ -32,7 +32,6 @@
         return isFinite(n) ? n : NaN;
     }
     function cm(m) { return Math.round(m * 100); }
-    function sizeHtml(s) { return '<bdi dir="ltr">' + s.w + ' × ' + s.l + '</bdi>'; }
 
     function fail(msg) {
         errEl.textContent = msg;
@@ -58,42 +57,34 @@
         }
 
         var roomW = cm(w), roomL = cm(l);
-        var pick = null, mode = 'normal';
+        var pick = null, small = false;
 
         for (var i = 0; i < SIZES.length; i++) {
             var s = SIZES[i];
-            if (s.w <= roomW - CLEAR * 100 && s.l <= roomL - CLEAR * 100) { pick = s; }
+            if (s.w <= roomW - CLEAR * 100 && s.l <= roomL - CLEAR * 100) {
+                pick = s;
+                break;
+            }
         }
         if (!pick) {
-            if (roomW >= SIZES[0].w && roomL >= SIZES[0].l) {
-                pick = SIZES[0];
-                mode = 'small';
-            } else {
-                pick = READY;
-                mode = 'tiny';
-            }
+            pick = SIZES[SIZES.length - 1];
+            small = true;
         }
 
         resEl.innerHTML =
             '<span class="sc-res-l">المقاس المناسب لأوضتك</span>' +
-            '<b class="sc-size">' + sizeHtml(pick) + ' سم</b>' +
-            '<span class="sc-tag">' + pick.names.join(' أو ') + '</span>';
+            '<b class="sc-size">' + pick.label + '</b>' +
+            '<span class="sc-tag">حافظة سجادة</span>';
 
-        var restW = roomW - pick.w, restL = roomL - pick.l;
-        if (mode === 'tiny') {
-            noteEl.innerHTML = 'أوضتك أصغر من مقاساتنا المعتادة (أصغر مقاس بنعمله ' +
-                sizeHtml(SIZES[0]) + ' سم)، وده أصغر مقاس عندنا.';
-        } else if (mode === 'small') {
-            noteEl.innerHTML = 'أوضتك صغيرة، وأصغر مقاس بنعمله ' + sizeHtml(SIZES[0]) +
-                ' سم هو الأنسب ليها.';
-        } else if (pick === SIZES[SIZES.length - 1] && (restW > GAP_MAX * 100 || restL > GAP_MAX * 100)) {
-            noteEl.textContent = 'ده أكبر مقاس بنعمله، ولسه بيسيب مسافة حلوة حوالين السجادة في أوضتك.';
+        if (small) {
+            noteEl.textContent = 'أوضتك صغيرة على المقاسات الأكبر، وده أصغر مقاس عندنا.';
         } else {
-            noteEl.textContent = 'بنسيب من 60 لـ75 سم من كل ناحية، والمقاس ده أقرب مقاس معتاد لمقاس أوضتك.';
+            noteEl.textContent = 'بنسيب من 60 لـ75 سم من كل ناحية، والمقاس ده أكبر مقاس بيسيب المسافة دي في أوضتك.';
         }
 
+        priceEl.textContent = pick.price + ' جنيه';
         waEl.setAttribute('href', WA_BASE + encodeURIComponent(
-            'السلام عليكم، عايز سجادة مقاس ' + pick.w + ' × ' + pick.l + ' سم حسب الطلب.'
+            'السلام عليكم، عايز أطلب حافظة سجادة مقاس ' + pick.label + '.'
         ));
 
         errEl.hidden = true;
