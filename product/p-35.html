@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://larosehouse.github.io/product/p-35.html">
 <link rel="preload" href="/larose-preview/assets/fonts/messiri-600-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/larose-preview/assets/fonts/tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/larose-preview/assets/style.css?v=424">
+<link rel="stylesheet" href="/larose-preview/assets/style.css?v=425">
 <link rel="stylesheet" href="/larose-preview/assets/product.css?v=13">
 <link rel="stylesheet" href="/larose-preview/assets/pdp-options.css?v=11">
 
@@ -148,6 +148,35 @@
                 <span class="wa-tpl" hidden data-wa-msg="حافظات 7D — {design} — مقاس {size} — {price} جنيه"></span>
               </div>
             <p class="sr-only">حافظات 7D — 54 تصميمًا مختلفًا (تصميم ١ إلى تصميم 54) — المقاسات والأسعار: ٢ × ٤ متر 850 جنيه، ٢ × ٣ متر 620 جنيه، ١٦٠ × ٢٢٠ سم 480 جنيه، ١ × ٤ متر 390 جنيه، ١ × ٣ متر 350 جنيه، ١ × ٢ متر 300 جنيه</p></article>
+
+  <!-- SIZE-CALC-START — «اعرف المقاس المناسب» تحت اختيار المقاس -->
+  <section class="sc sc--pdp" id="size-calc" aria-labelledby="sc-t">
+    <div class="sc-box" data-size-calc data-img-base="/larose-preview/assets/md/">
+      <div class="sc-head">
+        <h2 class="sc-t" id="sc-t">اعرف المقاس المناسب</h2>
+        <p class="sc-sub">اكتب عرض وطول الأوضة بالمتر، ونقولك مقاس حافظة السجادة اللي يليق بيها.</p>
+      </div>
+      <form class="sc-form" novalidate>
+        <label class="sc-f"><span class="sc-l">عرض الأوضة (متر)</span>
+          <input class="sc-in" type="number" name="w" inputmode="decimal" step="0.1" min="1" max="20" placeholder="مثال: 4" autocomplete="off"></label>
+        <label class="sc-f"><span class="sc-l">طول الأوضة (متر)</span>
+          <input class="sc-in" type="number" name="l" inputmode="decimal" step="0.1" min="1" max="20" placeholder="مثال: 5" autocomplete="off"></label>
+        <button class="btn sc-go" type="submit">اعرف المقاس</button>
+      </form>
+      <p class="sc-err" hidden></p>
+      <div class="sc-out" hidden>
+        <p class="sc-res" aria-live="polite"></p>
+        <p class="sc-note"></p>
+        <p class="sc-buy"><b class="sc-price"></b><a class="btn sc-wa" href="https://wa.me/201144302173" target="_blank" rel="noopener">اطلبها على واتساب</a></p>
+        <div class="sc-designs">
+          <p class="sc-d-t">اختار التصميم <span class="sc-d-hint">اسحب عشان تشوف الباقي</span></p>
+          <div class="sc-strip" role="group" aria-label="تصاميم حافظات 7D"></div>
+          <p class="sc-dsel" hidden></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- SIZE-CALC-END -->
 <section class="pdp-details">
 <h2 class="pdp-h2">التفاصيل</h2>
 <p class="pdp-lead">حافظات 7D من لاروز — حافظات وبديل سجاد وأروال. متوفر بـ٥٤ تصميم.</p>
@@ -175,5 +204,6 @@
 <script src="/larose-preview/assets/catalog.js?v=421" defer></script>
 <script src="/larose-preview/assets/shop.js?v=424" defer></script>
 <script src="/larose-preview/assets/product-scripts.js?v=13" defer></script>
+<script src="/larose-preview/assets/size-calc.js?v=425" defer></script>
 </body>
 </html>
