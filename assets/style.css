@@ -2503,13 +2503,7 @@ html:not([data-theme="light"]) .pgal-slide.is-loading {
 }
 /* SIZE-CALC-END */
 
-/* SHOP-EXTRAS-START — خصم القطعتين + حماية الأوردرات + شاشة التأكيد */
-.cart-disc {
-    margin: 0 0 2px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #3f7d4f;
-}
+/* SHOP-EXTRAS-START — حماية الأوردرات + شاشة التأكيد */
 .ship-warn {
     margin: 0 0 10px;
     padding: 9px 12px;
@@ -2528,12 +2522,6 @@ html:not([data-theme="light"]) .pgal-slide.is-loading {
     overflow: hidden;
     opacity: 0;
     pointer-events: none;
-}
-.ship-cf-disc {
-    margin: 8px 0 0;
-    font-size: 13px;
-    font-weight: 700;
-    color: #3f7d4f;
 }
 .ship-done-h { margin: 0 0 6px; font-size: 17px; font-weight: 700; color: var(--ink); }
 .ship-done-no {
