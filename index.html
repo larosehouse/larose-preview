@@ -15,26 +15,27 @@
   <link rel="prefetch" href="products.html">
   <link rel="stylesheet" href="assets/style.css?v=424">
 <style>
-/* MOTION — حركة خفيفة (CSS بس): دخول الهيرو مرة واحدة، رفعة الكروت عند اللمس/الهوفر، وظهور الأقسام لما تنزل ليهم.
+/* MOTION — حركة خفيفة (CSS بس): دخول الهيرو، رفعة الكروت عند اللمس/الهوفر، وظهور الأقسام لما تنزل ليهم.
    كله جوّه prefers-reduced-motion: no-preference، فلو المستخدم مفعّل تقليل الحركة مفيش أي أنيميشن. */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes lrIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  .hero--photo .hero-photo { animation: lrIn .55s cubic-bezier(.22,.7,.3,1) both; }
-  .hero--photo .hero-panel { animation: lrIn .6s cubic-bezier(.22,.7,.3,1) .08s both; }
+  @keyframes lrIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  /* الهيرو: النص الأول، والصورة بعده بفارق ١٢٠ مللي */
+  .hero--photo .hero-panel { animation: lrIn .68s cubic-bezier(.16,.84,.32,1) both; }
+  .hero--photo .hero-photo { animation: lrIn .68s cubic-bezier(.16,.84,.32,1) .12s both; }
 
-  .pop-card { transition: transform .18s ease, box-shadow .18s ease, border-color .16s ease; }
-  .mq-card { transition: transform .18s ease, box-shadow .18s ease; }
+  .pop-card { transition: transform .21s cubic-bezier(.22,.7,.3,1), box-shadow .21s ease, border-color .16s ease; }
+  .mq-card { transition: transform .21s cubic-bezier(.22,.7,.3,1), box-shadow .21s ease; }
   @media (hover: hover) {
-    .pop-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.10); }
-    .mq-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,.08); }
+    .pop-card:hover { transform: translateY(-6px); box-shadow: 0 16px 32px rgba(0,0,0,.15); }
+    .mq-card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0,0,0,.12); }
   }
-  /* الموبايل ملهوش hover: اللمسة نفسها بترفع الكارت شوية */
-  .pop-card:active { transform: translateY(-2px) scale(.99); box-shadow: 0 8px 18px rgba(0,0,0,.10); }
-  .mq-card:active { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0,0,0,.08); }
+  /* الموبايل ملهوش hover: اللمسة نفسها بترفع الكارت */
+  .pop-card:active { transform: translateY(-4px) scale(.99); box-shadow: 0 12px 24px rgba(0,0,0,.15); }
+  .mq-card:active { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(0,0,0,.12); }
   html[data-theme="dark"] .pop-card:hover,
-  html[data-theme="dark"] .pop-card:active { box-shadow: 0 10px 24px rgba(0,0,0,.45); }
+  html[data-theme="dark"] .pop-card:active { box-shadow: 0 16px 32px rgba(0,0,0,.5); }
 
-  .lr-reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+  .lr-reveal { opacity: 0; transform: translateY(20px); transition: opacity .55s ease, transform .55s cubic-bezier(.22,.7,.3,1); }
   .lr-reveal.lr-in { opacity: 1; transform: none; }
 }
 </style>
