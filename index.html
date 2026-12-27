@@ -14,28 +14,62 @@
 <link rel="preload" href="assets/fonts/tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="prefetch" href="products.html">
   <link rel="stylesheet" href="assets/style.css?v=424">
+<script>
+/* MOTION-HERO — الهيرو يستنى تحميل الصورة/الصفحة + ٣٠٠ مللي، ومؤقت أمان يشيل الحجب في كل الأحوال */
+(function () {
+  try {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var html = document.documentElement;
+    html.classList.add('lr-pre');
+    var done = false;
+    function go() {
+      if (done) return; done = true;
+      html.classList.remove('lr-pre');
+      var hero = document.querySelector('.hero');
+      if (hero) hero.classList.add('lr-hero-go');
+    }
+    function start() {
+      var img = document.querySelector('.hero-photo img');
+      var fired = false;
+      function afterImage() { if (fired) return; fired = true; setTimeout(go, 300); }
+      if (img && !img.complete) {
+        img.addEventListener('load', afterImage, { once: true });
+        img.addEventListener('error', afterImage, { once: true });
+      } else { afterImage(); }
+      if (document.readyState === 'complete') afterImage();
+      else window.addEventListener('load', afterImage, { once: true });
+      setTimeout(afterImage, 1200); /* لو التحميل اتأخر، الحركة تبدأ برضه بدل ما الهيرو يفضل مخفي */
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+    else start();
+    setTimeout(go, 2500); /* شبكة أمان: لو الصورة اتأخرت جداً الهيرو يظهر برضه */
+  } catch (e) { document.documentElement.classList.remove('lr-pre'); }
+})();
+</script>
 <style>
-/* MOTION — حركة خفيفة (CSS بس): دخول الهيرو، رفعة الكروت عند اللمس/الهوفر، وظهور الأقسام لما تنزل ليهم.
-   كله جوّه prefers-reduced-motion: no-preference، فلو المستخدم مفعّل تقليل الحركة مفيش أي أنيميشن. */
+/* MOTION — حركة خفيفة (CSS بس): الهيرو بيدخل بعد التحميل، الكروت بتترفع عند اللمس/الهوفر، والأقسام بتطلع لما تنزل ليها.
+   كله جوّه prefers-reduced-motion: no-preference. ولو الجافاسكربت وقع مفيش حاجة بتختفي (الحجب بيتشال بمؤقت أمان). */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes lrIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
-  /* الهيرو: النص الأول، والصورة بعده بفارق ١٢٠ مللي */
-  .hero--photo .hero-panel { animation: lrIn .68s cubic-bezier(.16,.84,.32,1) both; }
-  .hero--photo .hero-photo { animation: lrIn .68s cubic-bezier(.16,.84,.32,1) .12s both; }
+  @keyframes lrIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
-  .pop-card { transition: transform .21s cubic-bezier(.22,.7,.3,1), box-shadow .21s ease, border-color .16s ease; }
-  .mq-card { transition: transform .21s cubic-bezier(.22,.7,.3,1), box-shadow .21s ease; }
+  /* الهيرو: بيتحجب بس لما الجافاسكربت يشتغل ويشيل الحجب بعد التحميل + ٣٠٠ مللي */
+  .lr-pre .hero-photo, .lr-pre .hero-panel { opacity: 0; }
+  .lr-hero-go .hero-panel { animation: lrIn .7s cubic-bezier(.16,.84,.32,1) both; }
+  .lr-hero-go .hero-photo { animation: lrIn .7s cubic-bezier(.16,.84,.32,1) .12s both; }
+
+  .pop-card { transition: transform .22s cubic-bezier(.22,.7,.3,1), box-shadow .22s ease, border-color .16s ease; }
+  .mq-card { transition: transform .22s cubic-bezier(.22,.7,.3,1), box-shadow .22s ease; }
   @media (hover: hover) {
-    .pop-card:hover { transform: translateY(-6px); box-shadow: 0 16px 32px rgba(0,0,0,.15); }
-    .mq-card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0,0,0,.12); }
+    .pop-card:hover { transform: translateY(-7px); box-shadow: 0 18px 36px rgba(0,0,0,.16); }
+    .mq-card:hover { transform: translateY(-7px); box-shadow: 0 16px 30px rgba(0,0,0,.13); }
   }
   /* الموبايل ملهوش hover: اللمسة نفسها بترفع الكارت */
-  .pop-card:active { transform: translateY(-4px) scale(.99); box-shadow: 0 12px 24px rgba(0,0,0,.15); }
-  .mq-card:active { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(0,0,0,.12); }
+  .pop-card:active { transform: translateY(-5px) scale(.99); box-shadow: 0 14px 26px rgba(0,0,0,.16); }
+  .mq-card:active { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,.13); }
   html[data-theme="dark"] .pop-card:hover,
-  html[data-theme="dark"] .pop-card:active { box-shadow: 0 16px 32px rgba(0,0,0,.5); }
+  html[data-theme="dark"] .pop-card:active { box-shadow: 0 18px 36px rgba(0,0,0,.5); }
 
-  .lr-reveal { opacity: 0; transform: translateY(20px); transition: opacity .55s ease, transform .55s cubic-bezier(.22,.7,.3,1); }
+  .lr-reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,.7,.3,1); }
   .lr-reveal.lr-in { opacity: 1; transform: none; }
 }
 </style>
@@ -456,21 +490,24 @@ html[data-theme="dark"] .how-ico{background:#2A231C}
   <script src="assets/catalog.js?v=421" defer></script>
   <script src="assets/shop.js?v=424" defer></script>
 <script>
-/* MOTION-JS — يضيف .lr-reveal للأقسام قبل ما تظهر (لو الجافاسكربت واقف مفيش حاجة بتختفي) ويفتحها مرة واحدة */
+/* MOTION-JS — يضيف .lr-reveal للأقسام ويشيلها لو حصلت مشكلة؛ ولو الجافاسكربت واقف مفيش حاجة بتختفي */
 (function () {
+  var secs = [];
+  function showAll() { secs.forEach(function (el) { el.classList.add('lr-in'); }); }
   try {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var secs = [].slice.call(document.querySelectorAll('main > section')).filter(function (el) {
+    if (!('IntersectionObserver' in window)) return;
+    secs = [].slice.call(document.querySelectorAll('main > section')).filter(function (el) {
       return !/\bhero\b/.test(el.className);
     });
-    if (!('IntersectionObserver' in window)) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('lr-in'); io.unobserve(en.target); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
     secs.forEach(function (el) { el.classList.add('lr-reveal'); io.observe(el); });
-  } catch (e) {}
+    setTimeout(showAll, 5000);
+  } catch (e) { showAll(); }
 })();
 </script>
 </body>
