@@ -153,31 +153,6 @@ html[data-theme="dark"] .how-ico{background:#2A231C}
 </head>
 <body><div id="preview-badge" style="position:fixed;inset-inline-start:10px;bottom:10px;z-index:99999;background:#241d17;color:#faf5ef;font:600 11.5px/1 Tajawal,Arial,sans-serif;padding:7px 11px;border-radius:999px;opacity:.92;direction:rtl">معاينة تجريبية · مش اللايف</div>
 
-<style>
-/* OFFER-BAR — شريط عرض رفيع فوق الهيدر، بيتقفل ويفضل مقفول */
-.offer-bar{background:linear-gradient(90deg,#f7efdf,#f3e6cf);border-bottom:1px solid rgba(195,161,99,.35);color:var(--ink)}
-.offer-bar[hidden]{display:none}
-.offer-bar-in{display:flex;align-items:center;gap:8px;justify-content:center;position:relative;padding:7px 40px 7px 14px;max-width:var(--wrap);margin-inline:auto}
-.offer-bar p{margin:0;font-size:12.5px;font-weight:700;line-height:1.5;text-align:center}
-.offer-bar p b{color:var(--gold-d)}
-.offer-bar .sep{color:rgba(42,35,28,.35);font-weight:400}
-.offer-bar-x{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:50%;background:rgba(42,35,28,.07);color:var(--muted);font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.offer-bar-x:active{transform:translateY(-50%) scale(.94)}
-@media(max-width:559px){.offer-bar p{font-size:11.5px}.offer-bar-in{padding:6px 38px 6px 12px}}
-</style>
-<div class="offer-bar" id="offer-bar" hidden>
-  <div class="offer-bar-in">
-    <p><b>الدفع عند الاستلام</b><span class="sep"> · </span>التوصيل لكل المحافظات</p>
-    <button class="offer-bar-x" type="button" aria-label="إغلاق الشريط" id="offer-bar-x">×</button>
-  </div>
-</div>
-<script>
-(function(){try{if(localStorage.getItem('larose_offer_hide')==='1'){return;}}catch(e){}
-var b=document.getElementById('offer-bar');if(!b){return;}b.hidden=false;
-var x=document.getElementById('offer-bar-x');
-if(x){x.addEventListener('click',function(){b.hidden=true;try{localStorage.setItem('larose_offer_hide','1');}catch(e){}});}
-})();
-</script>
 <header class="top">
   <div class="top-in">
     <div class="top-l">
