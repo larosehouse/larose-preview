@@ -2368,6 +2368,11 @@ html:not([data-theme="light"]) .pgal-slide.is-loading {
 @media (prefers-reduced-motion: reduce) { .fx-spin { animation-duration: 2s; } }
 /* FAST-UX-END */
 
+/* الحاسبة جوه صفحة المنتج: تحت اختيار المقاس على طول */
+.pdp .sc--pdp { order: 5; margin: 4px 0 8px; }
+@media (min-width: 1000px) {
+    .pdp .sc--pdp { grid-column: 2; grid-row: 11; margin: 12px 0 0; }
+}
 /* SIZE-CALC-START — حاسبة مقاس السجاد في الرئيسية */
 .sc-box {
     background: var(--surface);
