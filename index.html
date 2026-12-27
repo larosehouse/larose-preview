@@ -28,7 +28,11 @@
     .pop-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.10); }
     .mq-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,.08); }
   }
-  html[data-theme="dark"] .pop-card:hover { box-shadow: 0 10px 24px rgba(0,0,0,.45); }
+  /* الموبايل ملهوش hover: اللمسة نفسها بترفع الكارت شوية */
+  .pop-card:active { transform: translateY(-2px) scale(.99); box-shadow: 0 8px 18px rgba(0,0,0,.10); }
+  .mq-card:active { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0,0,0,.08); }
+  html[data-theme="dark"] .pop-card:hover,
+  html[data-theme="dark"] .pop-card:active { box-shadow: 0 10px 24px rgba(0,0,0,.45); }
 
   .lr-reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
   .lr-reveal.lr-in { opacity: 1; transform: none; }
