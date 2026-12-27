@@ -14,65 +14,6 @@
 <link rel="preload" href="assets/fonts/tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="prefetch" href="products.html">
   <link rel="stylesheet" href="assets/style.css?v=424">
-<script>
-/* MOTION-HERO — الهيرو يستنى تحميل الصورة/الصفحة + ٣٠٠ مللي، ومؤقت أمان يشيل الحجب في كل الأحوال */
-(function () {
-  try {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var html = document.documentElement;
-    html.classList.add('lr-pre');
-    var done = false;
-    function go() {
-      if (done) return; done = true;
-      html.classList.remove('lr-pre');
-      var hero = document.querySelector('.hero');
-      if (hero) hero.classList.add('lr-hero-go');
-    }
-    function start() {
-      var img = document.querySelector('.hero-photo img');
-      var fired = false;
-      function afterImage() { if (fired) return; fired = true; setTimeout(go, 300); }
-      if (img && !img.complete) {
-        img.addEventListener('load', afterImage, { once: true });
-        img.addEventListener('error', afterImage, { once: true });
-      } else { afterImage(); }
-      if (document.readyState === 'complete') afterImage();
-      else window.addEventListener('load', afterImage, { once: true });
-      setTimeout(afterImage, 1200); /* لو التحميل اتأخر، الحركة تبدأ برضه بدل ما الهيرو يفضل مخفي */
-    }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
-    else start();
-    setTimeout(go, 2500); /* شبكة أمان: لو الصورة اتأخرت جداً الهيرو يظهر برضه */
-  } catch (e) { document.documentElement.classList.remove('lr-pre'); }
-})();
-</script>
-<style>
-/* MOTION — حركة خفيفة (CSS بس): الهيرو بيدخل بعد التحميل، الكروت بتترفع عند اللمس/الهوفر، والأقسام بتطلع لما تنزل ليها.
-   كله جوّه prefers-reduced-motion: no-preference. ولو الجافاسكربت وقع مفيش حاجة بتختفي (الحجب بيتشال بمؤقت أمان). */
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes lrIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-
-  /* الهيرو: بيتحجب بس لما الجافاسكربت يشتغل ويشيل الحجب بعد التحميل + ٣٠٠ مللي */
-  .lr-pre .hero-photo, .lr-pre .hero-panel { opacity: 0; }
-  .lr-hero-go .hero-panel { animation: lrIn .7s cubic-bezier(.16,.84,.32,1) both; }
-  .lr-hero-go .hero-photo { animation: lrIn .7s cubic-bezier(.16,.84,.32,1) .12s both; }
-
-  .pop-card { transition: transform .22s cubic-bezier(.22,.7,.3,1), box-shadow .22s ease, border-color .16s ease; }
-  .mq-card { transition: transform .22s cubic-bezier(.22,.7,.3,1), box-shadow .22s ease; }
-  @media (hover: hover) {
-    .pop-card:hover { transform: translateY(-7px); box-shadow: 0 18px 36px rgba(0,0,0,.16); }
-    .mq-card:hover { transform: translateY(-7px); box-shadow: 0 16px 30px rgba(0,0,0,.13); }
-  }
-  /* الموبايل ملهوش hover: اللمسة نفسها بترفع الكارت */
-  .pop-card:active { transform: translateY(-5px) scale(.99); box-shadow: 0 14px 26px rgba(0,0,0,.16); }
-  .mq-card:active { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,.13); }
-  html[data-theme="dark"] .pop-card:hover,
-  html[data-theme="dark"] .pop-card:active { box-shadow: 0 18px 36px rgba(0,0,0,.5); }
-
-  .lr-reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,.7,.3,1); }
-  .lr-reveal.lr-in { opacity: 1; transform: none; }
-}
-</style>
 <style>.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}</style>
 <style>
 /* HOW-ORDER — «إزاي تطلب»: تلات خطوات صغيرة بأيقونات دهبي زي كروت «لماذا لاروز» */
@@ -210,7 +151,8 @@ html[data-theme="dark"] .how-ico{background:#2A231C}
 <meta name="twitter:image" content="https://larosehouse.github.io/assets/img/og-larose.jpg">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 </head>
-<body><div id="preview-badge" style="position:fixed;inset-inline-start:10px;bottom:10px;z-index:99999;background:#241d17;color:#faf5ef;font:600 11.5px/1 Tajawal,Arial,sans-serif;padding:7px 11px;border-radius:999px;opacity:.92;direction:rtl">معاينة تجريبية · مش اللايف</div>
+<body>
+<div id="preview-badge" style="position:fixed;inset-inline-start:10px;bottom:10px;z-index:99999;background:#241d17;color:#faf5ef;font:600 11.5px/1 Tajawal,Arial,sans-serif;padding:7px 11px;border-radius:999px;opacity:.92;direction:rtl">معاينة تجريبية · مش اللايف</div>
 
 <header class="top">
   <div class="top-in">
@@ -252,7 +194,6 @@ html[data-theme="dark"] .how-ico{background:#2A231C}
     </div>
   </section>
 
-
   <!-- FEAT-START -->
   <ul class="feat feat--strong" aria-label="مزايا الشراء">
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.7 7.1h9.3v8.1H2.7z"/><path d="M12 10.1h3.4l3.3 3.2v1.9H12z"/><circle cx="6.5" cy="17.7" r="1.5" fill="currentColor" stroke="none"/><circle cx="16.7" cy="17.7" r="1.5" fill="currentColor" stroke="none"/></svg>توصيل لكل المحافظات</li>
@@ -281,20 +222,6 @@ html[data-theme="dark"] .how-ico{background:#2A231C}
     </div>
   </section>
   <!-- HOW-ORDER-END -->
-  <script>
-  /* HOW-ORDER-POS — مكان «إزاي تطلب» يتبدّل من اللينك: ?how=bottom يحطه بعد «الأكثر مبيعاً» وقبل الفوتر */
-  (function () {
-    try {
-      if (!/[?&]how=bottom(&|$)/.test(location.search)) return;
-      function move() {
-        var how = document.querySelector('.how'), main = document.querySelector('main');
-        if (how && main) main.appendChild(how);
-      }
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', move);
-      else move();
-    } catch (e) {}
-  })();
-  </script>
 
   <section class="sec" id="sections">
     <div class="wrap">
@@ -489,26 +416,5 @@ html[data-theme="dark"] .how-ico{background:#2A231C}
   <script src="assets/nav.js?v=424" defer></script>
   <script src="assets/catalog.js?v=421" defer></script>
   <script src="assets/shop.js?v=424" defer></script>
-<script>
-/* MOTION-JS — يضيف .lr-reveal للأقسام ويشيلها لو حصلت مشكلة؛ ولو الجافاسكربت واقف مفيش حاجة بتختفي */
-(function () {
-  var secs = [];
-  function showAll() { secs.forEach(function (el) { el.classList.add('lr-in'); }); }
-  try {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!('IntersectionObserver' in window)) return;
-    secs = [].slice.call(document.querySelectorAll('main > section')).filter(function (el) {
-      return !/\bhero\b/.test(el.className);
-    });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('lr-in'); io.unobserve(en.target); }
-      });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
-    secs.forEach(function (el) { el.classList.add('lr-reveal'); io.observe(el); });
-    setTimeout(showAll, 5000);
-  } catch (e) { showAll(); }
-})();
-</script>
 </body>
 </html>
