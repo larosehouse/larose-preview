@@ -2446,15 +2446,4 @@ html:not([data-theme="light"]) .pgal-slide.is-loading {
     text-decoration: none;
     border-bottom: 1px solid rgba(138, 111, 47, 0.45);
 }
-.sc-avail-t { margin: 16px 0 8px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
-.sc-chip {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--gold-d);
-    border: 1px solid rgba(195, 161, 99, 0.55);
-    border-radius: 999px;
-    padding: 1px 8px;
-    line-height: 1.6;
-    align-self: center;
-}
 /* SIZE-CALC-END */

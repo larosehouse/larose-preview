@@ -11,7 +11,6 @@
     var noteEl = box.querySelector('.sc-note');
     var errEl = box.querySelector('.sc-err');
     var waEl = box.querySelector('.sc-wa');
-    var customEl = box.querySelector('.sc-custom');
 
     /* المقاسات المعتادة اللي بنعملها حسب الطلب (سم) */
     var SIZES = [
@@ -83,7 +82,7 @@
         var restW = roomW - pick.w, restL = roomL - pick.l;
         if (mode === 'tiny') {
             noteEl.innerHTML = 'أوضتك أصغر من مقاساتنا المعتادة (أصغر مقاس بنعمله ' +
-                sizeHtml(SIZES[0]) + ' سم)، فالأنسب ليك السجاد المتاح على طول تحت.';
+                sizeHtml(SIZES[0]) + ' سم)، وده أصغر مقاس عندنا.';
         } else if (mode === 'small') {
             noteEl.innerHTML = 'أوضتك صغيرة، وأصغر مقاس بنعمله ' + sizeHtml(SIZES[0]) +
                 ' سم هو الأنسب ليها.';
@@ -93,7 +92,6 @@
             noteEl.textContent = 'بنسيب من 60 لـ75 سم من كل ناحية، والمقاس ده أقرب مقاس معتاد لمقاس أوضتك.';
         }
 
-        customEl.hidden = (mode === 'tiny');
         waEl.setAttribute('href', WA_BASE + encodeURIComponent(
             'السلام عليكم، عايز سجادة مقاس ' + pick.w + ' × ' + pick.l + ' سم حسب الطلب.'
         ));
