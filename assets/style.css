@@ -2367,3 +2367,94 @@ html:not([data-theme="light"]) .pgal-slide.is-loading {
 @keyframes fxSpin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .fx-spin { animation-duration: 2s; } }
 /* FAST-UX-END */
+
+/* SIZE-CALC-START — حاسبة مقاس السجاد في الرئيسية */
+.sc-box {
+    background: var(--surface);
+    border: 1px solid rgba(195, 161, 99, 0.28);
+    border-radius: 20px;
+    padding: clamp(16px, 4vw, 30px);
+}
+.sc-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.sc-t {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(21px, 5vw, 27px);
+    line-height: 1.4;
+    color: var(--ink);
+}
+.sc-sub { margin: 0; color: var(--muted); font-size: 14px; }
+.sc-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+    gap: 10px;
+}
+.sc-f { display: flex; flex-direction: column; gap: 6px; }
+.sc-l { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.sc-in {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid rgba(195, 161, 99, 0.45);
+    border-radius: 12px;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.sc-in:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.sc-go { grid-column: 1 / -1; }
+.sc-err { margin: 10px 0 0; color: #a3372c; font-size: 14px; }
+.sc-out {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(195, 161, 99, 0.45);
+}
+.sc-res {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    font-weight: 700;
+    color: var(--ink);
+}
+.sc-res-l { flex: 1 0 100%; font-size: 14px; font-weight: 600; color: var(--muted); }
+.sc-size { font-family: var(--font-display); font-size: 25px; line-height: 1.35; color: var(--gold-d); }
+.sc-note { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+.sc-tag {
+    display: inline-block;
+    margin-inline-start: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-d);
+    border: 1px solid rgba(195, 161, 99, 0.55);
+    border-radius: 999px;
+    padding: 1px 9px;
+    vertical-align: 2px;
+}
+
+.sc-custom { margin: 12px 0 0; font-size: 14px; color: var(--ink-2); }
+.sc-wa {
+    display: inline-block;
+    white-space: nowrap;
+    color: var(--gold-d);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(138, 111, 47, 0.45);
+}
+.sc-avail-t { margin: 16px 0 8px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.sc-chip {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold-d);
+    border: 1px solid rgba(195, 161, 99, 0.55);
+    border-radius: 999px;
+    padding: 1px 8px;
+    line-height: 1.6;
+    align-self: center;
+}
+/* SIZE-CALC-END */
